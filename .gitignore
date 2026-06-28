@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+npm-debug.log*
+dist/
+build/
+
+# Local generation workspace and earlier Electron prototype files.
+assets/
+hatch-runs/
+main.js
+preload.js
+renderer/
+package.json
+package-lock.json
+
+# Public release artifacts are copied into codex-pets/ and docs/.
+!.gitignore
+!README.md
+!install.sh
+!codex-pets/
+!docs/
