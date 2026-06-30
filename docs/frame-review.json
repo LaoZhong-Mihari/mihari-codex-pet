@@ -3,58 +3,27 @@
   "frames_root": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames",
   "errors": [],
   "warnings": [
-    "waving used extraction method stable-slots; confirm motion playback remains stable and unclipped",
-    "jumping used extraction method stable-slots; confirm motion playback remains stable and unclipped",
-    "failed used extraction method stable-slots; confirm motion playback remains stable and unclipped",
-    "waiting used extraction method stable-slots; confirm motion playback remains stable and unclipped",
-    "review used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+    "idle used extraction method stable-slots; confirm motion playback remains stable and unclipped",
+    "waving used extraction method stable-slots; confirm motion playback remains stable and unclipped"
   ],
   "rows": [
     {
       "state": "idle",
       "expected_frames": 6,
       "actual_frames": 6,
-      "extraction_method": null,
+      "extraction_method": "stable-slots",
       "ok": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "idle used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
       "frames": [
         {
           "index": 0,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 17076,
-          "bbox": [
-            31,
-            5,
-            160,
-            203
-          ],
-          "edge_pixels": 0,
-          "chroma_adjacent_pixels": 152
-        },
-        {
-          "index": 1,
-          "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/01.png",
-          "width": 192,
-          "height": 208,
-          "nontransparent_pixels": 16658,
-          "bbox": [
-            34,
-            5,
-            158,
-            203
-          ],
-          "edge_pixels": 0,
-          "chroma_adjacent_pixels": 126
-        },
-        {
-          "index": 2,
-          "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/02.png",
-          "width": 192,
-          "height": 208,
-          "nontransparent_pixels": 16539,
+          "nontransparent_pixels": 14945,
           "bbox": [
             34,
             5,
@@ -62,52 +31,82 @@
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 206
+          "chroma_adjacent_pixels": 164
+        },
+        {
+          "index": 1,
+          "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/01.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 14534,
+          "bbox": [
+            35,
+            8,
+            155,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 152
+        },
+        {
+          "index": 2,
+          "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/02.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 14723,
+          "bbox": [
+            36,
+            7,
+            155,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 106
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16524,
+          "nontransparent_pixels": 14842,
           "bbox": [
-            34,
-            5,
-            158,
+            35,
+            6,
+            156,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 168
+          "chroma_adjacent_pixels": 112
         },
         {
           "index": 4,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/04.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16569,
+          "nontransparent_pixels": 14669,
           "bbox": [
             34,
             5,
-            158,
+            156,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 166
+          "chroma_adjacent_pixels": 117
         },
         {
           "index": 5,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/idle/05.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16388,
+          "nontransparent_pixels": 14419,
           "bbox": [
-            35,
-            5,
-            156,
+            36,
+            8,
+            155,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 131
+          "chroma_adjacent_pixels": 118
         }
       ]
     },
@@ -389,60 +388,60 @@
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15998,
+          "nontransparent_pixels": 19235,
           "bbox": [
-            32,
-            5,
-            159,
-            203
+            28,
+            8,
+            189,
+            202
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 101
+          "chroma_adjacent_pixels": 181
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16005,
+          "nontransparent_pixels": 18358,
           "bbox": [
-            28,
+            25,
             6,
-            163,
-            203
+            189,
+            179
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 80
+          "chroma_adjacent_pixels": 139
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16448,
+          "nontransparent_pixels": 19294,
           "bbox": [
-            27,
-            5,
-            164,
+            28,
+            8,
+            189,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 80
+          "chroma_adjacent_pixels": 162
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15774,
+          "nontransparent_pixels": 19631,
           "bbox": [
-            33,
-            5,
-            158,
+            23,
+            8,
+            189,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 102
+          "chroma_adjacent_pixels": 167
         }
       ]
     },
@@ -450,12 +449,10 @@
       "state": "jumping",
       "expected_frames": 5,
       "actual_frames": 5,
-      "extraction_method": "stable-slots",
+      "extraction_method": null,
       "ok": true,
       "errors": [],
-      "warnings": [
-        "jumping used extraction method stable-slots; confirm motion playback remains stable and unclipped"
-      ],
+      "warnings": [],
       "frames": [
         {
           "index": 0,
@@ -538,12 +535,10 @@
       "state": "failed",
       "expected_frames": 8,
       "actual_frames": 8,
-      "extraction_method": "stable-slots",
+      "extraction_method": null,
       "ok": true,
       "errors": [],
-      "warnings": [
-        "failed used extraction method stable-slots; confirm motion playback remains stable and unclipped"
-      ],
+      "warnings": [],
       "frames": [
         {
           "index": 0,
@@ -671,12 +666,10 @@
       "state": "waiting",
       "expected_frames": 6,
       "actual_frames": 6,
-      "extraction_method": "stable-slots",
+      "extraction_method": null,
       "ok": true,
       "errors": [],
-      "warnings": [
-        "waiting used extraction method stable-slots; confirm motion playback remains stable and unclipped"
-      ],
+      "warnings": [],
       "frames": [
         {
           "index": 0,
@@ -875,12 +868,10 @@
       "state": "review",
       "expected_frames": 6,
       "actual_frames": 6,
-      "extraction_method": "stable-slots",
+      "extraction_method": null,
       "ok": true,
       "errors": [],
-      "warnings": [
-        "review used extraction method stable-slots; confirm motion playback remains stable and unclipped"
-      ],
+      "warnings": [],
       "frames": [
         {
           "index": 0,

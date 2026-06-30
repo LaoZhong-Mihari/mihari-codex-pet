@@ -1,6 +1,6 @@
 # Mihari Oyama Codex Pet
 
-Mihari-inspired pixel-art desktop pet for Codex Pets. The released package contains a Codex-compatible custom pet atlas, with refreshed action art for `waving`, `jumping`, `failed`, `waiting`, `running`, and `review`.
+Mihari-inspired pixel-art desktop pet for Codex Pets. The released package contains a Codex-compatible custom pet atlas, with refreshed action art for `idle`, `waving`, `jumping`, `failed`, `waiting`, `running`, and `review`.
 
 This is fan art and is not affiliated with ONIMAI, Studio Bind, Ichijinsha, or the original rights holders.
 
@@ -50,6 +50,22 @@ Preview GIF:
 
 ![Running work preview](docs/previews/running.gif)
 
+Row 0 `idle` has also been changed from pure standing into a quiet standby-working loop. When Codex leaves the active work row quickly, Mihari now keeps holding a clipboard, checking notes, and writing a little instead of immediately becoming a fully idle standing pose.
+
+![Standby and completion rows](docs/standby-completion-rows.png)
+
+## Completion Line
+
+Custom pet packages cannot register a task-completion callback or custom state machine; Codex controls when rows are played. The closest available visual hook is row 3 `waving`, so that row is now a completion-style celebration with a speech bubble.
+
+The natural Japanese line used in the bubble is:
+
+```text
+お兄ちゃん、できたよ！
+```
+
+For the explicit Mahiro / oniichan wording: `まひろ／お兄ちゃん、できたよ！`.
+
 ## Action Updates
 
 The hover / jump row now has real vertical displacement inside each slot, so the pet crouches, lifts off, peaks, descends, and lands instead of changing pose at one fixed screen position.
@@ -66,7 +82,7 @@ Validation artifacts:
 - [Frame review](docs/frame-review.json)
 - [All state previews](docs/previews/)
 
-The final atlas validates with no errors or warnings. Frame review has expected `stable-slots` reminders for the newly rebuilt action rows; those rows were visually checked to preserve hover height changes and avoid clipping.
+The final atlas validates with no errors or warnings. Frame review has expected `stable-slots` reminders for rebuilt rows; those rows were visually checked to preserve motion, text placement, and avoid clipping.
 
 ## Art Notes
 
