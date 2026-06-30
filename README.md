@@ -52,13 +52,13 @@ Preview GIF:
 
 Row 0 `idle` has also been changed from pure standing into a quiet standby-working loop. When Codex leaves the active work row quickly, Mihari now keeps holding a clipboard, checking notes, and writing a little instead of immediately becoming a fully idle standing pose.
 
-![Standby and completion rows](docs/standby-completion-rows.png)
+![Standby and clean waving rows](docs/standby-waving-rows.png)
 
-## Completion Line
+## Waving And Speech
 
-Custom pet packages cannot register a task-completion callback or custom state machine; Codex controls when rows are played. The closest available visual hook is row 3 `waving`, so that row is now a completion-style celebration with a speech bubble.
+Codex currently hard-codes row 3 `waving` to 4 source frames in custom pet atlases. The app repeats that short non-idle sequence before returning to idle, so adding extra source frames to the atlas would not be played by the current Codex pet runtime.
 
-The natural Japanese line used in the bubble is:
+The pet art does not bake dialogue text into the sprite. The adjacent Codex pet text box is an app overlay layer, and the current custom pet package format does not expose a per-pet completion phrase or task-completion callback. If Codex exposes that hook later, the intended Japanese line is:
 
 ```text
 お兄ちゃん、できたよ！
@@ -82,7 +82,7 @@ Validation artifacts:
 - [Frame review](docs/frame-review.json)
 - [All state previews](docs/previews/)
 
-The final atlas validates with no errors or warnings. Frame review has expected `stable-slots` reminders for rebuilt rows; those rows were visually checked to preserve motion, text placement, and avoid clipping.
+The final atlas validates with no errors or warnings. Frame review has expected `stable-slots` reminders for rebuilt rows; those rows were visually checked to preserve motion and avoid clipping.
 
 ## Art Notes
 

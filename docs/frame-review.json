@@ -388,60 +388,60 @@
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19235,
+          "nontransparent_pixels": 15998,
           "bbox": [
-            28,
-            8,
-            189,
-            202
+            32,
+            5,
+            159,
+            203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 181
+          "chroma_adjacent_pixels": 101
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 18358,
+          "nontransparent_pixels": 16005,
           "bbox": [
-            25,
+            28,
             6,
-            189,
-            179
+            163,
+            203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 139
+          "chroma_adjacent_pixels": 80
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19294,
+          "nontransparent_pixels": 16448,
           "bbox": [
-            28,
-            8,
-            189,
+            27,
+            5,
+            164,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 162
+          "chroma_adjacent_pixels": 80
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19631,
+          "nontransparent_pixels": 15774,
           "bbox": [
-            23,
-            8,
-            189,
+            33,
+            5,
+            158,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 167
+          "chroma_adjacent_pixels": 102
         }
       ]
     },
