@@ -1,6 +1,6 @@
 # Mihari Oyama Codex Pet
 
-Mihari-inspired pixel-art desktop pet for Codex Pets. The released package contains a Codex-compatible custom pet atlas, with a refreshed `running` / work state that uses a continuous 6-frame clipboard-writing loop instead of repeated poses.
+Mihari-inspired pixel-art desktop pet for Codex Pets. The released package contains a Codex-compatible custom pet atlas, with refreshed action art for `waving`, `jumping`, `failed`, `waiting`, `running`, and `review`.
 
 This is fan art and is not affiliated with ONIMAI, Studio Bind, Ichijinsha, or the original rights holders.
 
@@ -50,6 +50,14 @@ Preview GIF:
 
 ![Running work preview](docs/previews/running.gif)
 
+## Action Updates
+
+The hover / jump row now has real vertical displacement inside each slot, so the pet crouches, lifts off, peaks, descends, and lands instead of changing pose at one fixed screen position.
+
+Several other states also have richer pose art:
+
+![Updated action rows](docs/action-rows.png)
+
 ## QA
 
 Validation artifacts:
@@ -58,7 +66,7 @@ Validation artifacts:
 - [Frame review](docs/frame-review.json)
 - [All state previews](docs/previews/)
 
-The final atlas validates with no errors or warnings.
+The final atlas validates with no errors or warnings. Frame review has expected `stable-slots` reminders for the newly rebuilt action rows; those rows were visually checked to preserve hover height changes and avoid clipping.
 
 ## Art Notes
 

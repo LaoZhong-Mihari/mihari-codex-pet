@@ -2,7 +2,13 @@
   "ok": true,
   "frames_root": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames",
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    "waving used extraction method stable-slots; confirm motion playback remains stable and unclipped",
+    "jumping used extraction method stable-slots; confirm motion playback remains stable and unclipped",
+    "failed used extraction method stable-slots; confirm motion playback remains stable and unclipped",
+    "waiting used extraction method stable-slots; confirm motion playback remains stable and unclipped",
+    "review used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+  ],
   "rows": [
     {
       "state": "idle",
@@ -371,70 +377,72 @@
       "state": "waving",
       "expected_frames": 4,
       "actual_frames": 4,
-      "extraction_method": null,
+      "extraction_method": "stable-slots",
       "ok": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "waving used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
       "frames": [
         {
           "index": 0,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 18739,
+          "nontransparent_pixels": 15998,
           "bbox": [
-            24,
+            32,
             5,
-            167,
+            159,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 113
+          "chroma_adjacent_pixels": 101
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19096,
+          "nontransparent_pixels": 16005,
           "bbox": [
-            24,
-            5,
-            167,
+            28,
+            6,
+            163,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 127
+          "chroma_adjacent_pixels": 80
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 18844,
+          "nontransparent_pixels": 16448,
           "bbox": [
-            26,
+            27,
             5,
-            165,
+            164,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 129
+          "chroma_adjacent_pixels": 80
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waving/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 18653,
+          "nontransparent_pixels": 15774,
           "bbox": [
-            25,
+            33,
             5,
-            166,
+            158,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 99
+          "chroma_adjacent_pixels": 102
         }
       ]
     },
@@ -442,85 +450,87 @@
       "state": "jumping",
       "expected_frames": 5,
       "actual_frames": 5,
-      "extraction_method": null,
+      "extraction_method": "stable-slots",
       "ok": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "jumping used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
       "frames": [
         {
           "index": 0,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/jumping/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 24898,
+          "nontransparent_pixels": 8378,
           "bbox": [
-            8,
-            5,
-            184,
-            203
+            43,
+            90,
+            149,
+            202
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 243
+          "chroma_adjacent_pixels": 61
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/jumping/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 20520,
+          "nontransparent_pixels": 9983,
           "bbox": [
-            21,
-            5,
-            171,
-            203
+            33,
+            38,
+            158,
+            175
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 221
+          "chroma_adjacent_pixels": 76
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/jumping/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 22255,
+          "nontransparent_pixels": 10380,
           "bbox": [
-            7,
+            29,
             5,
-            184,
-            203
+            163,
+            138
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 217
+          "chroma_adjacent_pixels": 86
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/jumping/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19598,
+          "nontransparent_pixels": 10258,
           "bbox": [
-            22,
-            5,
-            170,
-            203
+            31,
+            45,
+            160,
+            178
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 174
+          "chroma_adjacent_pixels": 72
         },
         {
           "index": 4,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/jumping/04.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 24398,
+          "nontransparent_pixels": 8290,
           "bbox": [
-            12,
-            5,
-            179,
+            43,
+            92,
+            149,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 286
+          "chroma_adjacent_pixels": 55
         }
       ]
     },
@@ -528,130 +538,132 @@
       "state": "failed",
       "expected_frames": 8,
       "actual_frames": 8,
-      "extraction_method": null,
+      "extraction_method": "stable-slots",
       "ok": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "failed used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
       "frames": [
         {
           "index": 0,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19324,
+          "nontransparent_pixels": 14486,
           "bbox": [
-            24,
-            5,
-            167,
-            203
+            37,
+            6,
+            154,
+            202
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 261
+          "chroma_adjacent_pixels": 143
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19815,
+          "nontransparent_pixels": 14062,
           "bbox": [
-            24,
+            37,
             5,
-            168,
-            203
+            153,
+            202
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 212
+          "chroma_adjacent_pixels": 164
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 19858,
+          "nontransparent_pixels": 12858,
           "bbox": [
-            26,
-            5,
-            165,
-            203
+            41,
+            22,
+            150,
+            202
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 265
+          "chroma_adjacent_pixels": 103
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 24518,
+          "nontransparent_pixels": 10880,
           "bbox": [
-            15,
-            5,
-            176,
-            203
+            43,
+            59,
+            148,
+            200
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 234
+          "chroma_adjacent_pixels": 89
         },
         {
           "index": 4,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/04.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 18697,
+          "nontransparent_pixels": 12290,
           "bbox": [
-            29,
-            5,
-            162,
+            41,
+            21,
+            149,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 256
+          "chroma_adjacent_pixels": 139
         },
         {
           "index": 5,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/05.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 17789,
+          "nontransparent_pixels": 13079,
           "bbox": [
-            33,
-            5,
-            159,
+            39,
+            22,
+            152,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 239
+          "chroma_adjacent_pixels": 167
         },
         {
           "index": 6,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/06.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 20235,
+          "nontransparent_pixels": 13142,
           "bbox": [
-            27,
-            5,
-            165,
+            40,
+            20,
+            151,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 220
+          "chroma_adjacent_pixels": 117
         },
         {
           "index": 7,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/failed/07.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 20611,
+          "nontransparent_pixels": 12677,
           "bbox": [
-            24,
-            5,
-            167,
+            40,
+            19,
+            151,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 332
+          "chroma_adjacent_pixels": 158
         }
       ]
     },
@@ -659,100 +671,102 @@
       "state": "waiting",
       "expected_frames": 6,
       "actual_frames": 6,
-      "extraction_method": null,
+      "extraction_method": "stable-slots",
       "ok": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "waiting used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
       "frames": [
         {
           "index": 0,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waiting/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16078,
+          "nontransparent_pixels": 15197,
           "bbox": [
-            36,
+            31,
             5,
-            156,
+            160,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 135
+          "chroma_adjacent_pixels": 116
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waiting/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15472,
+          "nontransparent_pixels": 14609,
           "bbox": [
-            38,
-            5,
-            154,
+            31,
+            14,
+            160,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 95
+          "chroma_adjacent_pixels": 122
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waiting/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15818,
+          "nontransparent_pixels": 15903,
           "bbox": [
-            35,
+            31,
             5,
-            156,
+            160,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 147
+          "chroma_adjacent_pixels": 150
         },
         {
           "index": 3,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waiting/03.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15643,
+          "nontransparent_pixels": 14836,
           "bbox": [
-            37,
-            5,
-            155,
+            31,
+            7,
+            160,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 121
+          "chroma_adjacent_pixels": 111
         },
         {
           "index": 4,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waiting/04.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15989,
+          "nontransparent_pixels": 15141,
           "bbox": [
-            36,
-            5,
-            155,
+            31,
+            6,
+            160,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 171
+          "chroma_adjacent_pixels": 152
         },
         {
           "index": 5,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/waiting/05.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 15867,
+          "nontransparent_pixels": 15060,
           "bbox": [
-            37,
+            32,
             5,
-            155,
+            159,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 155
+          "chroma_adjacent_pixels": 106
         }
       ]
     },
@@ -760,7 +774,7 @@
       "state": "running",
       "expected_frames": 6,
       "actual_frames": 6,
-      "extraction_method": "components",
+      "extraction_method": null,
       "ok": true,
       "errors": [],
       "warnings": [],
@@ -861,47 +875,64 @@
       "state": "review",
       "expected_frames": 6,
       "actual_frames": 6,
-      "extraction_method": null,
+      "extraction_method": "stable-slots",
       "ok": true,
       "errors": [],
-      "warnings": [],
+      "warnings": [
+        "review used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
       "frames": [
         {
           "index": 0,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/00.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 17009,
+          "nontransparent_pixels": 15247,
           "bbox": [
-            30,
-            5,
-            161,
+            34,
+            6,
+            158,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 148
+          "chroma_adjacent_pixels": 139
         },
         {
           "index": 1,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/01.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 17355,
+          "nontransparent_pixels": 14440,
           "bbox": [
-            30,
+            37,
             5,
-            161,
+            155,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 179
+          "chroma_adjacent_pixels": 136
         },
         {
           "index": 2,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/02.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16035,
+          "nontransparent_pixels": 14734,
+          "bbox": [
+            34,
+            6,
+            158,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 140
+        },
+        {
+          "index": 3,
+          "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/03.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 14582,
           "bbox": [
             35,
             5,
@@ -909,52 +940,37 @@
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 176
-        },
-        {
-          "index": 3,
-          "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/03.png",
-          "width": 192,
-          "height": 208,
-          "nontransparent_pixels": 16733,
-          "bbox": [
-            34,
-            5,
-            157,
-            203
-          ],
-          "edge_pixels": 0,
-          "chroma_adjacent_pixels": 138
+          "chroma_adjacent_pixels": 113
         },
         {
           "index": 4,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/04.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16163,
+          "nontransparent_pixels": 15274,
           "bbox": [
             34,
             5,
-            157,
+            158,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 152
+          "chroma_adjacent_pixels": 138
         },
         {
           "index": 5,
           "file": "/Users/wzzzz11/Documents/pet/hatch-runs/mihari-oyama/frames/review/05.png",
           "width": 192,
           "height": 208,
-          "nontransparent_pixels": 16604,
+          "nontransparent_pixels": 15153,
           "bbox": [
             34,
             5,
-            157,
+            158,
             203
           ],
           "edge_pixels": 0,
-          "chroma_adjacent_pixels": 140
+          "chroma_adjacent_pixels": 158
         }
       ]
     }
