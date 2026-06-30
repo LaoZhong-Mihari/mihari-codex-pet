@@ -42,7 +42,9 @@ The atlas follows the Codex Pets contract:
 
 ## Work State
 
-Codex currently fixes animation timing from the app side; the custom `pet.json` manifest does not expose a duration field. To make the active work state feel like it lasts longer, row 7 is now a single continuous 6-frame loop:
+Codex currently fixes animation timing from the app side; the custom `pet.json` manifest does not expose a duration field. The runtime plays the non-idle `running` row a few times and then falls back to row 0 `idle` while the session is still running.
+
+To keep the work state from snapping back to plain standing, row 7 and row 0 now share the same clipboard work loop. Row 7 uses held poses to slow down the active work motion, and row 0 continues that work-standby pose when Codex falls back to idle frames:
 
 ![Working row](docs/running-work-row.png)
 
@@ -50,7 +52,11 @@ Preview GIF:
 
 ![Running work preview](docs/previews/running.gif)
 
-Row 0 `idle` has also been changed from pure standing into a quiet standby-working loop. When Codex leaves the active work row quickly, Mihari now keeps holding a clipboard, checking notes, and writing a little instead of immediately becoming a fully idle standing pose.
+The effect is that Mihari keeps holding the clipboard, checking notes, and writing a little instead of immediately becoming a fully idle standing pose.
+
+Codex-style fallback preview:
+
+![Work fallback preview](docs/previews/work-fallback.gif)
 
 ![Standby and clean waving rows](docs/standby-waving-rows.png)
 
@@ -68,9 +74,9 @@ For the explicit Mahiro / oniichan wording: `まひろ／お兄ちゃん、で�
 
 ## Action Updates
 
-The hover / jump row now has real vertical displacement inside each slot, so the pet crouches, lifts off, peaks, descends, and lands instead of changing pose at one fixed screen position.
+The hover / jump row now has stronger real vertical displacement inside each slot, so the pet crouches, lifts off, peaks, descends, and lands instead of changing pose at one fixed screen position. The left-running row is also derived frame-by-frame from the approved right-running cadence, preserving timing while facing left.
 
-Several other states also have richer pose art:
+Several other states also have richer pose art. Newer expressive rows use intentional held frames where the Codex app timing is otherwise too quick:
 
 ![Updated action rows](docs/action-rows.png)
 
