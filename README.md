@@ -74,7 +74,7 @@ For the explicit Mahiro / oniichan wording: `まひろ／お兄ちゃん、で�
 
 ## Action Updates
 
-The hover / jump row now has stronger real vertical displacement inside each slot, so the pet crouches, lifts off, peaks, descends, and lands instead of changing pose at one fixed screen position. The left-running row is also derived frame-by-frame from the approved right-running cadence, preserving timing while facing left.
+The hover / jump row now uses a smaller real vertical hop inside each slot, so the pet lifts and lands without looking like it shrinks or flies too high. The left-running row is also derived frame-by-frame from the approved right-running cadence, preserving timing while facing left.
 
 Several other states also have richer pose art. Newer expressive rows use intentional held frames where the Codex app timing is otherwise too quick:
 

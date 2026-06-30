@@ -182,28 +182,28 @@
       "row": 3,
       "column": 0,
       "used": true,
-      "nontransparent_pixels": 15998
+      "nontransparent_pixels": 16242
     },
     {
       "state": "waving",
       "row": 3,
       "column": 1,
       "used": true,
-      "nontransparent_pixels": 16005
+      "nontransparent_pixels": 16422
     },
     {
       "state": "waving",
       "row": 3,
       "column": 2,
       "used": true,
-      "nontransparent_pixels": 16448
+      "nontransparent_pixels": 16788
     },
     {
       "state": "waving",
       "row": 3,
       "column": 3,
       "used": true,
-      "nontransparent_pixels": 15774
+      "nontransparent_pixels": 16326
     },
     {
       "state": "waving",
@@ -238,35 +238,35 @@
       "row": 4,
       "column": 0,
       "used": true,
-      "nontransparent_pixels": 8378
+      "nontransparent_pixels": 16242
     },
     {
       "state": "jumping",
       "row": 4,
       "column": 1,
       "used": true,
-      "nontransparent_pixels": 9983
+      "nontransparent_pixels": 13289
     },
     {
       "state": "jumping",
       "row": 4,
       "column": 2,
       "used": true,
-      "nontransparent_pixels": 10380
+      "nontransparent_pixels": 15358
     },
     {
       "state": "jumping",
       "row": 4,
       "column": 3,
       "used": true,
-      "nontransparent_pixels": 10258
+      "nontransparent_pixels": 14422
     },
     {
       "state": "jumping",
       "row": 4,
       "column": 4,
       "used": true,
-      "nontransparent_pixels": 8290
+      "nontransparent_pixels": 16326
     },
     {
       "state": "jumping",
