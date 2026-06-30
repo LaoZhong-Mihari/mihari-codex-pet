@@ -1,6 +1,6 @@
 # Mihari Oyama Codex Pet
 
-Mihari-inspired pixel-art desktop pet for Codex Pets. The released package contains a Codex-compatible custom pet atlas, with refreshed action art for `idle`, `waving`, `jumping`, `failed`, `waiting`, `running`, and `review`.
+Mihari-inspired pixel-art desktop pet for Codex Pets. The released package contains a Codex-compatible custom pet atlas, with refreshed action art for `idle`, `running-right`, `running-left`, `waving`, `jumping`, `failed`, `waiting`, `running`, and `review`.
 
 This is fan art and is not affiliated with ONIMAI, Studio Bind, Ichijinsha, or the original rights holders.
 
@@ -64,6 +64,8 @@ Codex-style fallback preview:
 
 Codex currently hard-codes row 3 `waving` to 4 source frames in custom pet atlases. The app repeats that short non-idle sequence before returning to idle, so adding extra source frames to the atlas would not be played by the current Codex pet runtime.
 
+Task success / completion surfaces are represented by the app-side `review` state rather than row 3 `waving`, so row 8 now carries the completion wave. That makes the post-work animation visible when Codex enters its review/success state while keeping row 3 as the regular greeting wave.
+
 The pet art does not bake dialogue text into the sprite. The adjacent Codex pet text box is an app overlay layer, and the current custom pet package format does not expose a per-pet completion phrase or task-completion callback. If Codex exposes that hook later, the intended Japanese line is:
 
 ```text
@@ -74,7 +76,7 @@ For the explicit Mahiro / oniichan wording: `まひろ／お兄ちゃん、で�
 
 ## Action Updates
 
-The hover / jump row now uses the same full-size clipboard pose as idle with a tiny vertical bounce, so the mouse-hover transition no longer cuts to a different small jumping pose. The left-running row uses a smoother ping-pong cadence while facing left.
+The hover / jump row now uses the same full-size clipboard pose as idle with a tiny vertical bounce, so the mouse-hover transition no longer cuts to a different small jumping pose. Directional movement now uses forward-only 8-frame loops for both left and right running, avoiding the old play-then-reverse cadence.
 
 Several other states now use cohesive micro-loops: one readable state pose with tiny motion, instead of cutting between unrelated poses too quickly.
 
