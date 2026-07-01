@@ -76,7 +76,7 @@ For the explicit Mahiro / oniichan wording: `まひろ／お兄ちゃん、で�
 
 ## Action Updates
 
-The hover / jump row now uses the same full-size clipboard pose as idle with a tiny vertical bounce, so the mouse-hover transition no longer cuts to a different small jumping pose. Directional movement now uses forward-only 8-frame loops for both left and right running, avoiding the old play-then-reverse cadence.
+The hover / jump row now uses the same full-size clipboard pose as idle with a tiny vertical bounce, so the mouse-hover transition no longer cuts to a different small jumping pose. Directional movement uses an audited 8-frame gait order for right running and a framewise mirrored left-running row that preserves the same timing, avoiding the old play-then-reverse cadence.
 
 Several other states now use cohesive micro-loops: one readable state pose with tiny motion, instead of cutting between unrelated poses too quickly.
 
