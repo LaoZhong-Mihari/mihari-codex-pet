@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mihari Action Tester</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f1e8;
+      --ink: #24211e;
+      --muted: #6a6258;
+      --panel: #fffdf9;
+      --line: #d9d1c4;
+      --accent: #b9354a;
+      --accent-ink: #ffffff;
+      --soft: #efe6d7;
+      --green: #2f7d57;
+      --shadow: 0 18px 40px rgba(38, 28, 18, 0.12);
+      --scale: 2;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0) 240px),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    main {
+      width: min(1120px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 24px 0 32px;
+    }
+
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 760;
+    }
+
+    .note {
+      max-width: 620px;
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 430px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stage,
+    .controls,
+    .state-table {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .stage {
+      padding: 18px;
+    }
+
+    .viewport {
+      display: flex;
+      min-height: 476px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(45deg, rgba(194, 182, 166, 0.22) 25%, transparent 25%) 0 0 / 24px 24px,
+        linear-gradient(45deg, transparent 75%, rgba(194, 182, 166, 0.22) 75%) 0 0 / 24px 24px,
+        linear-gradient(45deg, transparent 75%, rgba(194, 182, 166, 0.22) 75%) 12px 12px / 24px 24px,
+        linear-gradient(45deg, rgba(194, 182, 166, 0.22) 25%, transparent 25%) 12px 12px / 24px 24px,
+        #faf8f3;
+    }
+
+    .sprite {
+      width: calc(192px * var(--scale));
+      height: calc(208px * var(--scale));
+      flex: 0 0 auto;
+      background-repeat: no-repeat;
+      background-size: 800% 900%;
+      background-position: 0 0;
+      image-rendering: pixelated;
+    }
+
+    .status {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .controls {
+      padding: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+      gap: 8px;
+    }
+
+    button {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: #bfae99;
+      background: #fff7eb;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid rgba(185, 53, 74, 0.28);
+      outline-offset: 2px;
+    }
+
+    button[data-active="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .primary {
+      border-color: var(--green);
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .primary:hover {
+      border-color: #256645;
+      background: #256645;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .check {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    output {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .state-table {
+      margin-top: 16px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+
+    td:last-child {
+      min-width: 280px;
+      white-space: normal;
+    }
+
+    th {
+      background: var(--soft);
+      color: #4a4036;
+      font-weight: 730;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+    }
+
+    @media (max-width: 840px) {
+      :root {
+        --scale: 1.45;
+      }
+
+      main {
+        width: min(100vw - 20px, 680px);
+        padding-top: 16px;
+      }
+
+      header {
+        display: block;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .viewport {
+        min-height: 360px;
+      }
+
+      .field-row,
+      .status {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Mihari Action Tester</h1>
+        <p class="note">This page forces spritesheet rows directly. It verifies the atlas frames and timing, not whether Codex has a UI event wired to every state.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="stage" aria-label="Sprite preview">
+        <div class="viewport">
+          <div id="sprite" class="sprite" role="img" aria-label="Mihari pet animation frame"></div>
+        </div>
+        <div class="status" aria-live="polite">
+          <div>
+            <strong id="stateLabel">idle</strong>
+            <span id="modeLabel">Codex idle timing</span>
+          </div>
+          <div>
+            <strong id="frameLabel">row 0, frame 1 / 6</strong>
+            <span id="durationLabel">duration 1680 ms</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Animation controls">
+        <div class="toolbar">
+          <button id="playAll" class="primary" type="button">Play all rows</button>
+          <button id="stop" type="button">Stop</button>
+          <button id="step" type="button">Step frame</button>
+        </div>
+
+        <div id="actions" class="actions"></div>
+
+        <div class="field-row">
+          <label class="check">
+            <input id="rowLoop" type="checkbox">
+            Loop selected row
+          </label>
+          <label>
+            Speed <output id="speedOut">1.00x</output>
+            <input id="speed" type="range" min="0.25" max="2.5" step="0.05" value="1">
+          </label>
+          <label>
+            Scale <output id="scaleOut">2.00x</output>
+            <input id="scale" type="range" min="1" max="3" step="0.05" value="2">
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <section class="state-table" aria-label="State rows">
+      <table>
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Row</th>
+            <th>Frames</th>
+            <th>Codex timing</th>
+            <th>Codex trigger note</th>
+          </tr>
+        </thead>
+        <tbody id="stateRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const COLS = 8;
+    const ROWS = 9;
+    const ORDER = [
+      "idle",
+      "running-right",
+      "running-left",
+      "waving",
+      "jumping",
+      "failed",
+      "waiting",
+      "running",
+      "review"
+    ];
+
+    const STATES = {
+      "idle": {
+        row: 0,
+        frames: 6,
+        durations: [1680, 660, 660, 840, 840, 1920],
+        codex: "slow loop",
+        trigger: "Open pet, or fallback after most non-idle states."
+      },
+      "running-right": {
+        row: 1,
+        frames: 8,
+        durations: [120, 120, 120, 120, 120, 120, 120, 220],
+        codex: "3 cycles, then idle",
+        trigger: "Drag the floating pet horizontally to the right."
+      },
+      "running-left": {
+        row: 2,
+        frames: 8,
+        durations: [120, 120, 120, 120, 120, 120, 120, 220],
+        codex: "3 cycles, then idle",
+        trigger: "Drag the floating pet horizontally to the left."
+      },
+      "waving": {
+        row: 3,
+        frames: 4,
+        durations: [140, 140, 140, 280],
+        codex: "3 cycles, then idle",
+        trigger: "Force-test here. A reliable manual Codex trigger was not found."
+      },
+      "jumping": {
+        row: 4,
+        frames: 5,
+        durations: [140, 140, 140, 140, 280],
+        codex: "3 cycles, then idle",
+        trigger: "App-controlled transient state; force-test here."
+      },
+      "failed": {
+        row: 5,
+        frames: 8,
+        durations: [140, 140, 140, 140, 140, 140, 140, 240],
+        codex: "3 cycles, then idle",
+        trigger: "App-controlled failure state; force-test here."
+      },
+      "waiting": {
+        row: 6,
+        frames: 6,
+        durations: [150, 150, 150, 150, 150, 260],
+        codex: "3 cycles, then idle",
+        trigger: "App-controlled waiting state; force-test here."
+      },
+      "running": {
+        row: 7,
+        frames: 6,
+        durations: [120, 120, 120, 120, 120, 220],
+        codex: "3 cycles, then idle",
+        trigger: "App-controlled work state; force-test here."
+      },
+      "review": {
+        row: 8,
+        frames: 6,
+        durations: [150, 150, 150, 150, 150, 280],
+        codex: "3 cycles, then idle",
+        trigger: "App-controlled review or completion state; force-test here."
+      }
+    };
+
+    const sprite = document.getElementById("sprite");
+    sprite.style.backgroundImage = 'url("../codex-pets/mihari-oyama/spritesheet.webp?v=redraw-waving-20260702")';
+    const actions = document.getElementById("actions");
+    const rowLoop = document.getElementById("rowLoop");
+    const speed = document.getElementById("speed");
+    const speedOut = document.getElementById("speedOut");
+    const scale = document.getElementById("scale");
+    const scaleOut = document.getElementById("scaleOut");
+    const stateLabel = document.getElementById("stateLabel");
+    const modeLabel = document.getElementById("modeLabel");
+    const frameLabel = document.getElementById("frameLabel");
+    const durationLabel = document.getElementById("durationLabel");
+    const stateRows = document.getElementById("stateRows");
+
+    let runId = 0;
+    let timer = 0;
+    let currentState = "idle";
+    let currentFrames = [];
+    let currentIndex = 0;
+    let loopStart = 0;
+    let resolveWait = null;
+
+    function speedFactor() {
+      return Number(speed.value);
+    }
+
+    function scaledDuration(duration) {
+      return Math.max(16, duration / speedFactor());
+    }
+
+    function sourceFrames(name) {
+      const state = STATES[name];
+      return Array.from({ length: state.frames }, (_, index) => ({
+        owner: name,
+        row: state.row,
+        col: index,
+        sourceIndex: index,
+        sourceTotal: state.frames,
+        duration: state.durations[index]
+      }));
+    }
+
+    function buildSequence(name) {
+      if (name === "idle" || rowLoop.checked) {
+        return {
+          frames: sourceFrames(name),
+          loopStart: 0,
+          mode: name === "idle" ? "Codex idle timing" : "Selected row loop"
+        };
+      }
+
+      const action = sourceFrames(name);
+      const idle = sourceFrames("idle");
+      return {
+        frames: action.concat(action, action, idle),
+        loopStart: action.length * 3,
+        mode: "Codex burst, then idle fallback"
+      };
+    }
+
+    function setBackground(row, col) {
+      const x = (col / (COLS - 1)) * 100;
+      const y = (row / (ROWS - 1)) * 100;
+      sprite.style.backgroundPosition = `${x}% ${y}%`;
+    }
+
+    function setActiveButton(name) {
+      document.querySelectorAll("[data-state]").forEach((button) => {
+        button.dataset.active = String(button.dataset.state === name);
+      });
+    }
+
+    function showFrame(frame, mode) {
+      setBackground(frame.row, frame.col);
+      stateLabel.textContent = frame.owner;
+      modeLabel.textContent = mode;
+      frameLabel.textContent = `row ${frame.row}, frame ${frame.sourceIndex + 1} / ${frame.sourceTotal}`;
+      durationLabel.textContent = `duration ${Math.round(scaledDuration(frame.duration))} ms at ${speedFactor().toFixed(2)}x`;
+      setActiveButton(frame.owner);
+    }
+
+    function stopTimer() {
+      window.clearTimeout(timer);
+      timer = 0;
+      if (resolveWait) {
+        const resolve = resolveWait;
+        resolveWait = null;
+        resolve();
+      }
+      runId += 1;
+    }
+
+    function scheduleNext(localRunId, mode) {
+      const frame = currentFrames[currentIndex];
+      timer = window.setTimeout(() => {
+        if (localRunId !== runId) {
+          return;
+        }
+
+        currentIndex += 1;
+        if (currentIndex >= currentFrames.length) {
+          currentIndex = loopStart;
+        }
+
+        showFrame(currentFrames[currentIndex], mode);
+        scheduleNext(localRunId, mode);
+      }, scaledDuration(frame.duration));
+    }
+
+    function startState(name) {
+      stopTimer();
+      currentState = name;
+      const sequence = buildSequence(name);
+      currentFrames = sequence.frames;
+      currentIndex = 0;
+      loopStart = sequence.loopStart;
+      const localRunId = runId;
+      showFrame(currentFrames[currentIndex], sequence.mode);
+      scheduleNext(localRunId, sequence.mode);
+    }
+
+    function stepFrame() {
+      stopTimer();
+      if (currentFrames.length === 0) {
+        const sequence = buildSequence(currentState);
+        currentFrames = sequence.frames;
+        loopStart = sequence.loopStart;
+      }
+      currentIndex += 1;
+      if (currentIndex >= currentFrames.length) {
+        currentIndex = loopStart;
+      }
+      showFrame(currentFrames[currentIndex], "Manual frame step");
+    }
+
+    function sleep(duration, localRunId) {
+      return new Promise((resolve) => {
+        resolveWait = () => {
+          resolveWait = null;
+          resolve();
+        };
+        const id = window.setTimeout(() => {
+          if (resolveWait) {
+            resolveWait();
+          }
+        }, duration);
+        timer = id;
+        if (localRunId !== runId) {
+          window.clearTimeout(id);
+          if (resolveWait) {
+            resolveWait();
+          }
+        }
+      });
+    }
+
+    async function playFinite(name, cycles, localRunId) {
+      const frames = sourceFrames(name);
+      for (let cycle = 0; cycle < cycles; cycle += 1) {
+        for (const frame of frames) {
+          if (localRunId !== runId) {
+            return;
+          }
+          currentState = name;
+          currentFrames = frames;
+          currentIndex = frame.sourceIndex;
+          loopStart = 0;
+          showFrame(frame, "Play all rows");
+          await sleep(scaledDuration(frame.duration), localRunId);
+        }
+      }
+    }
+
+    async function playAllRows() {
+      stopTimer();
+      const localRunId = runId;
+      for (const name of ORDER) {
+        const cycles = name === "idle" ? 1 : 2;
+        await playFinite(name, cycles, localRunId);
+        if (localRunId !== runId) {
+          return;
+        }
+      }
+      startState("idle");
+    }
+
+    function buildControls() {
+      ORDER.forEach((name) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.state = name;
+        button.textContent = name;
+        button.addEventListener("click", () => startState(name));
+        actions.appendChild(button);
+      });
+
+      ORDER.forEach((name) => {
+        const state = STATES[name];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><code>${name}</code></td>
+          <td>${state.row}</td>
+          <td>${state.frames}</td>
+          <td>${state.codex}</td>
+          <td>${state.trigger}</td>
+        `;
+        stateRows.appendChild(tr);
+      });
+    }
+
+    document.getElementById("playAll").addEventListener("click", playAllRows);
+    document.getElementById("stop").addEventListener("click", () => {
+      stopTimer();
+      modeLabel.textContent = "Stopped";
+    });
+    document.getElementById("step").addEventListener("click", stepFrame);
+    rowLoop.addEventListener("change", () => startState(currentState));
+    speed.addEventListener("input", () => {
+      speedOut.textContent = `${speedFactor().toFixed(2)}x`;
+      if (currentFrames[currentIndex]) {
+        durationLabel.textContent = `duration ${Math.round(scaledDuration(currentFrames[currentIndex].duration))} ms at ${speedFactor().toFixed(2)}x`;
+      }
+    });
+    scale.addEventListener("input", () => {
+      const value = Number(scale.value).toFixed(2);
+      scaleOut.textContent = `${value}x`;
+      document.documentElement.style.setProperty("--scale", value);
+    });
+
+    buildControls();
+    startState("idle");
+  </script>
+</body>
+</html>

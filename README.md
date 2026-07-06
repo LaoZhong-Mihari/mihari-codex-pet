@@ -64,25 +64,27 @@ Codex-style fallback preview:
 
 Codex currently hard-codes row 3 `waving` to 4 source frames in custom pet atlases. The app repeats that short non-idle sequence before returning to idle, so adding extra source frames to the atlas would not be played by the current Codex pet runtime.
 
-Task success / completion surfaces are represented by the app-side `review` state rather than row 3 `waving`, so row 8 now carries the completion wave. That makes the post-work animation visible when Codex enters its review/success state while keeping row 3 as the regular greeting wave.
+Row 3 now uses a redrawn no-prop 4-frame hand wave instead of switching hands every frame or overlapping the clipboard, which reads more clearly under Codex's fixed timing. Task success / completion surfaces are represented by the app-side `review` state rather than row 3 `waving`, and row 8 is now idle-compatible so the runtime can fall back to row 0 without the completion pose visually colliding with standby.
 
-The pet art does not bake dialogue text into the sprite. The adjacent Codex pet text box is an app overlay layer, and the current custom pet package format does not expose a per-pet completion phrase or task-completion callback. If Codex exposes that hook later, the intended Japanese line is:
-
-```text
-お兄ちゃん、できたよ！
-```
-
-For the explicit Mahiro / oniichan wording: `まひろ／お兄ちゃん、できたよ！`.
+The pet art does not bake dialogue text into the sprite. The adjacent Codex pet text box is an app overlay layer, and the current custom pet package format does not expose a per-pet completion phrase or task-completion callback.
 
 ## Action Updates
 
-The hover / jump row now uses the same full-size clipboard pose as idle with a tiny vertical bounce, so the mouse-hover transition no longer cuts to a different small jumping pose. Directional movement uses an audited 8-frame gait order for right running and a framewise mirrored left-running row that preserves the same timing, avoiding the old play-then-reverse cadence.
+The hover / jump row now uses the same full-size clipboard pose as idle with a tiny vertical bounce, so the mouse-hover transition no longer cuts to a different small jumping pose. Directional movement now uses the original 8-frame right-running cycle in source order, with a framewise mirrored left-running row that preserves the same timing, so Codex playback reads more like a continuous run instead of a shuffled gait.
 
 Several other states now use cohesive micro-loops: one readable state pose with tiny motion, instead of cutting between unrelated poses too quickly.
 
 ![Updated action rows](docs/action-rows.png)
 
 ## QA
+
+Open the local action tester to force every Codex pet state without waiting for the app to trigger it:
+
+- [Action tester](docs/action-tester.html)
+
+The tester mirrors the current Codex custom-pet timing: `idle` uses the slow idle loop, while non-idle rows play three cycles and then fall back to `idle`. Turn on **Loop selected row** to inspect a source row without that fallback.
+
+Known manual triggers in Codex are limited. Horizontal dragging triggers `running-right` / `running-left`; other rows such as `waving`, `waiting`, `running`, `review`, and `failed` are app-controlled states. If `waving` looks correct in the tester but never appears in Codex, the issue is the app-side trigger mapping rather than the spritesheet row.
 
 Validation artifacts:
 
