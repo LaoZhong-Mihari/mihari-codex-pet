@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "v2_candidate": "v2 hatch output before the proportion-safe jump repair",
+  "stable_v1": "codex-pets/mihari-oyama/spritesheet.webp at parent commit 8a42da1",
+  "output": "codex-pets/mihari-oyama/spritesheet.webp",
+  "policy": "fixed 192x208 slots; no per-frame fit; no resize, stretch, skew, or affine transform",
+  "jumping": {
+    "row": 4,
+    "target_lifts_pixels": [
+      0,
+      2,
+      3,
+      2,
+      0
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "transform": "integer-translation-only",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "translate_y": 0,
+        "target_lift_pixels": 0,
+        "source_bbox": [
+          32,
+          5,
+          160,
+          203
+        ],
+        "output_bbox": [
+          32,
+          5,
+          160,
+          203
+        ],
+        "visible_pixels_preserved": true
+      },
+      {
+        "frame": 1,
+        "transform": "integer-translation-only",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "translate_y": -1,
+        "target_lift_pixels": 2,
+        "source_bbox": [
+          32,
+          4,
+          160,
+          202
+        ],
+        "output_bbox": [
+          32,
+          3,
+          160,
+          201
+        ],
+        "visible_pixels_preserved": true
+      },
+      {
+        "frame": 2,
+        "transform": "integer-translation-only",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "translate_y": 0,
+        "target_lift_pixels": 3,
+        "source_bbox": [
+          32,
+          2,
+          160,
+          200
+        ],
+        "output_bbox": [
+          32,
+          2,
+          160,
+          200
+        ],
+        "visible_pixels_preserved": true
+      },
+      {
+        "frame": 3,
+        "transform": "integer-translation-only",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "translate_y": -1,
+        "target_lift_pixels": 2,
+        "source_bbox": [
+          32,
+          4,
+          160,
+          202
+        ],
+        "output_bbox": [
+          32,
+          3,
+          160,
+          201
+        ],
+        "visible_pixels_preserved": true
+      },
+      {
+        "frame": 4,
+        "transform": "integer-translation-only",
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "translate_y": 0,
+        "target_lift_pixels": 0,
+        "source_bbox": [
+          32,
+          5,
+          160,
+          203
+        ],
+        "output_bbox": [
+          32,
+          5,
+          160,
+          203
+        ],
+        "visible_pixels_preserved": true
+      }
+    ]
+  }
+}

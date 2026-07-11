@@ -1,0 +1,19 @@
+{
+  "visual_qa": "pass",
+  "reviewed_by": "independent-visual-model",
+  "jumping": {
+    "verdict": "pass",
+    "evidence": "Frames 0-4 retain identical 128x198 geometry and x=32-160 placement; only their bottoms move 203/201/200/201/203. The subtle lift remains readable across three 840ms repetitions at 0.5x without scale pop."
+  },
+  "running": {
+    "verdict": "pass",
+    "evidence": "The 120/120/120/120/120/220ms clipboard-work cycle remains readable through three repetitions with stable geometry."
+  },
+  "review": {
+    "verdict": "pass",
+    "evidence": "The 150ms expression and head-tilt steps plus 280ms hold clearly convey focused review through three repetitions."
+  },
+  "scale_findings": "Jumping uses translation-only scale_x=scale_y=1.0 with fixed geometry and preserved pixels; the prior head/body enlargement is gone. Running and review remain stable.",
+  "timing_findings": "The jump's 0/2/3/2/0 source-pixel arc is subtle but readable at 0.5x through repetition; running and review retain clear semantics at Codex contract speed.",
+  "repair_guidance": null
+}

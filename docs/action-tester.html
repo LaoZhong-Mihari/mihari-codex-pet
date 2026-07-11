@@ -105,7 +105,7 @@
       height: calc(208px * var(--scale));
       flex: 0 0 auto;
       background-repeat: no-repeat;
-      background-size: 800% 900%;
+      background-size: 800% 1100%;
       background-position: 0 0;
       image-rendering: pixelated;
     }
@@ -362,7 +362,7 @@
 
   <script>
     const COLS = 8;
-    const ROWS = 9;
+    const ROWS = 11;
     const ORDER = [
       "idle",
       "running-right",
@@ -442,7 +442,7 @@
     };
 
     const sprite = document.getElementById("sprite");
-    sprite.style.backgroundImage = 'url("../codex-pets/mihari-oyama/spritesheet.webp?v=redraw-waving-20260702")';
+    sprite.style.backgroundImage = 'url("../codex-pets/mihari-oyama/spritesheet.webp?v=v2-proportion-safe-20260711")';
     const actions = document.getElementById("actions");
     const rowLoop = document.getElementById("rowLoop");
     const speed = document.getElementById("speed");

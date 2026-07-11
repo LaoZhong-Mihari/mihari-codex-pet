@@ -1,0 +1,18 @@
+{
+  "visual_qa": "pass",
+  "reviewed_by": "independent-release-visual-model",
+  "qa_note": "Mihari remains coherent, clean, unclipped, and readable throughout the exact release candidate.",
+  "proportion_qa": {
+    "verdict": "pass",
+    "evidence": "All 11 rows preserve Mihari's identity and proportions; jumping stays 128x198 with scale 1.0, translation only, and y positions 5/3/2/3/5 for the required 0/2/3/2/0px lift."
+  },
+  "playback_qa": {
+    "verdict": "pass",
+    "evidence": "All required frames are present, jumping visibly lifts and settles without clipping, and running/review remain readable at the supplied 0.5x Codex runtime display and timings."
+  },
+  "direction_qa": {
+    "verdict": "pass",
+    "evidence": "All cardinals pass, the clockwise loop is coherent, and only the accepted minor 202.5 horizontal ambiguity remains."
+  },
+  "repair_rows": []
+}

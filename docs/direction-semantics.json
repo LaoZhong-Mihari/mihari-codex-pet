@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "reviewed_by": "independent-final-visual-qa-worker",
+  "directions": [
+    {
+      "direction": "000",
+      "verdict": "pass",
+      "expected": "up",
+      "observed": "frontal face with both eyes and chin lifted",
+      "reason": "upward eye/head family is distinct from neutral and rightward turn"
+    },
+    {
+      "direction": "022.5",
+      "verdict": "pass",
+      "expected": "up-right",
+      "observed": "upward gaze beginning a subtle screen-right head turn",
+      "reason": "first even transition away from 000"
+    },
+    {
+      "direction": "045",
+      "verdict": "pass",
+      "expected": "up-right",
+      "observed": "eyes and face turn further screen-right while remaining raised",
+      "reason": "clear upper-right quadrant"
+    },
+    {
+      "direction": "067.5",
+      "verdict": "pass",
+      "expected": "up-right",
+      "observed": "near-right pose with residual upward eye/head cue",
+      "reason": "continuous approach to 090"
+    },
+    {
+      "direction": "090",
+      "verdict": "pass",
+      "expected": "right",
+      "observed": "nose, pupils, and face unmistakably point screen-right",
+      "reason": "right cardinal matches approved anchor family"
+    },
+    {
+      "direction": "112.5",
+      "verdict": "pass",
+      "expected": "down-right",
+      "observed": "rightward head with the gaze beginning to lower",
+      "reason": "first even transition below 090"
+    },
+    {
+      "direction": "135",
+      "verdict": "pass",
+      "expected": "down-right",
+      "observed": "rightward face with lowered eyes and chin",
+      "reason": "clear lower-right quadrant"
+    },
+    {
+      "direction": "157.5",
+      "verdict": "pass",
+      "expected": "down-right",
+      "observed": "near-down pose retaining a subtle screen-right face cue",
+      "reason": "continuous one-step approach to 180"
+    },
+    {
+      "direction": "180",
+      "verdict": "pass",
+      "expected": "down",
+      "observed": "frontal face with both eyes and chin lowered",
+      "reason": "down cardinal is distinct and continues from 157.5"
+    },
+    {
+      "direction": "202.5",
+      "verdict": "warning",
+      "expected": "down-left",
+      "observed": "lowered gaze beginning a subtle screen-left head turn",
+      "reason": "vertical down cue is clear; horizontal left cue is subtle and blind-ambiguous, but the labeled clockwise loop remains coherent"
+    },
+    {
+      "direction": "225",
+      "verdict": "pass",
+      "expected": "down-left",
+      "observed": "eyes and face turn further screen-left while remaining lowered",
+      "reason": "clear lower-left quadrant"
+    },
+    {
+      "direction": "247.5",
+      "verdict": "pass",
+      "expected": "down-left",
+      "observed": "near-left pose with residual downward eye/head cue",
+      "reason": "continuous approach to 270"
+    },
+    {
+      "direction": "270",
+      "verdict": "pass",
+      "expected": "left",
+      "observed": "nose, pupils, and face unmistakably point screen-left",
+      "reason": "left cardinal matches approved anchor family"
+    },
+    {
+      "direction": "292.5",
+      "verdict": "pass",
+      "expected": "up-left",
+      "observed": "leftward head with the gaze beginning to rise",
+      "reason": "first even transition above 270"
+    },
+    {
+      "direction": "315",
+      "verdict": "pass",
+      "expected": "up-left",
+      "observed": "leftward face with raised eyes and chin",
+      "reason": "clear upper-left quadrant"
+    },
+    {
+      "direction": "337.5",
+      "verdict": "pass",
+      "expected": "up-left",
+      "observed": "near-up pose retaining a subtle screen-left face cue",
+      "reason": "continuous one-step approach to 000"
+    }
+  ],
+  "review_warnings": [
+    "202.5 horizontal cue was ambiguous to blind majority; labeled normal-size pose remains down-left in the clockwise loop",
+    "157.5->180 and 337.5->000 metric outliers show no visible snap or scale pop in independent final visual QA",
+    "alpha-hole candidates are intended negative spaces between hair, body, and limbs; no seam band or accidental interior hole is visible"
+  ]
+}
